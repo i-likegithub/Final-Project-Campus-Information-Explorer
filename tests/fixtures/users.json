@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "leanne@example.com",
+    "address": {
+      "street": "Kulas Light",
+      "suite": "Apt. 556",
+      "city": "Gwenborough",
+      "zipcode": "92998-3874",
+      "geo": {
+        "lat": "-37.3159",
+        "lng": "81.1496"
+      }
+    },
+    "phone": "555-0101",
+    "website": "example.com",
+    "company": {
+      "name": "Example Company"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Ervin Howell",
+    "username": "Antonette",
+    "email": "ervin@example.com",
+    "address": {
+      "city": "Wisokyburgh"
+    },
+    "company": {
+      "name": "Sample Solutions"
+    }
+  }
+]
