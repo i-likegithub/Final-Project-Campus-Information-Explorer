@@ -1,12 +1,16 @@
-
 def normalize_users(raw_records):
     """
     Convert raw API user records into simpler dictionaries.
+    Skip invalid records that are not dictionaries.
     """
 
     normalized_users = []
 
     for user in raw_records:
+        # Improvement: Skip records that are not dictionaries.
+        if not isinstance(user, dict):
+            continue
+
         # Safely get address and company information
         address = user.get("address") or {}
         company = user.get("company") or {}
@@ -33,6 +37,7 @@ def filter_users(users, search_text="", city=""):
     """
     Filter users by name or city and an optional city filter.
     Searches are case-insensitive.
+    Skips invalid records that are not dictionaries.
     """
 
     filtered_users = []
@@ -41,6 +46,10 @@ def filter_users(users, search_text="", city=""):
     city = city.strip().lower()
 
     for user in users:
+        # Improvement: Skip invalid records instead of crashing.
+        if not isinstance(user, dict):
+            continue
+
         name = str(user.get("name") or "").lower()
         user_city = str(user.get("city") or "").lower()
 
