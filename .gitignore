@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
-*.pyc
-.env
+*.py[cod]
 .pytest_cache/
 .vscode/
-*.tmp
+.env
