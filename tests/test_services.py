@@ -1,4 +1,3 @@
-
 from services import normalize_users, filter_users
 
 
@@ -81,6 +80,49 @@ def test_filter_users_with_additional_city():
         search_text="",
         city="gwenborough"
     )
+
+    assert len(result) == 1
+    assert result[0]["name"] == "Leanne Graham"
+
+def test_normalize_users_skips_invalid_records():
+    raw_records = [
+        {
+            "id": 1,
+            "name": "Leanne Graham",
+            "email": "leanne@example.com",
+            "address": {"city": "Gwenborough"},
+            "company": {"name": "Romaguera-Crona"}
+        },
+        None,
+        "Invalid user record",
+        {
+            "id": 2,
+            "name": "Ervin Howell",
+            "email": "ervin@example.com",
+            "address": {"city": "Wisokyburgh"},
+            "company": {"name": "Deckow-Crist"}
+        }
+    ]
+
+    result = normalize_users(raw_records)
+
+    assert len(result) == 2
+    assert result[0]["name"] == "Leanne Graham"
+    assert result[1]["name"] == "Ervin Howell"
+
+
+def test_filter_users_skips_invalid_records():
+    users = [
+        None,
+        "Invalid user",
+        {
+            "id": 1,
+            "name": "Leanne Graham",
+            "city": "Gwenborough"
+        }
+    ]
+
+    result = filter_users(users, search_text="leanne")
 
     assert len(result) == 1
     assert result[0]["name"] == "Leanne Graham"
